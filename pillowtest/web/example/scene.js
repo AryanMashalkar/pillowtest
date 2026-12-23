@@ -19,13 +19,22 @@ const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.45,.5
 scene.add(new THREE.HemisphereLight(0xcfc4ff,0x3a2350,1.5));
 const moon=new THREE.DirectionalLight(0xfff0dd,1.3);moon.position.set(-5,12,9);scene.add(moon);
 function point(c,i,d,x,y,z){const l=new THREE.PointLight(c,i,d,1.6);l.position.set(x,y,z);scene.add(l);return l}
-const alarmLight=point(0xff4a2a,0,12,-1.5,2.4,0);point(0xffab55,8,8,7.2,1.9,-3.6);const phoneLight=point(0x3affe0,3,4,6.4,1.3,-1.4);point(0xff7ac8,7,7,-6,2,2.5);
+const alarmLight=point(0xff4a2a,0,12,-1.5,2.4,0);point(0xffab55,4.5,8,7.2,1.9,-3.6);const phoneLight=point(0x3affe0,3,4,6.4,1.3,-1.4);point(0xff7ac8,7,7,-6,2,2.5);
 const ink=new THREE.LineBasicMaterial({color:0x23123f});
 const ground=new THREE.Group(),upper=new THREE.Group();scene.add(ground,upper);let root=ground;
 function mesh(g,color,x,y,z,o={},parent=root){const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.75,...o}));m.position.set(x,y,z);parent.add(m);return m}
 function box(w,h,d,x,y,z,c,o,p){const m=mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,o,p);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),ink));return m}
 const cyl=(a,b,h,x,y,z,c,o,p)=>mesh(new THREE.CylinderGeometry(a,b,h,32),c,x,y,z,o,p);
 const ball=(r,x,y,z,c,o,p)=>mesh(new THREE.SphereGeometry(r,24,20),c,x,y,z,o,p);
+// a sleeper: a mound under the duvet, a head sunk into the pillow, closed eyes and drifting z's
+const zs=[];
+const zTex=(()=>{const c=Object.assign(document.createElement('canvas'),{width:64,height:64}),g=c.getContext('2d');g.font='800 52px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('z',32,32);return new THREE.CanvasTexture(c)})();
+function sleeper({head:[x,y,z],r,top,legs,skin,hair,duvet,sheet}){
+ const hump=(cx,sx,sy,sz,c)=>mesh(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),c,cx,top,z,{roughness:.9}).scale.set(sx,sy,sz);
+ hump(legs,r*3.5,r*.85,r*1.5,duvet);hump(x-r*2.55,r*1.1,r,r*1.75,sheet);
+ ball(r,x,y,z,skin);ball(r*.98,x+r*.72,y-r*.08,z,hair).scale.set(.85,.92,1.08);
+ for(const d of[-.34,.34])box(r*.1,r*.1,r*.36,x-r*.62,y+r*.8,z+d*r,0x140a26);
+ for(let i=0;i<3;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:zTex,transparent:true,depthWrite:false}));root.add(m);zs.push({m,i,at:[x,y+r*1.3,z]})}}
 // floors: one colour per room, on a wooden base
 box(16.6,.4,10.6,0,-.25,0,0x6b3f55);
 for(const[x0,x1,c]of[[-8,-4,0x2f8f8a],[-4,1,0xb75a63],[1,8,0x6a55b8]])box(x1-x0,.06,10,(x0+x1)/2,-.03,0,c);
@@ -45,10 +54,10 @@ ball(.11,.18,0,.7,0xffd166,{metalness:.7,roughness:.25},door);ball(.11,-.18,0,.7
 // bedroom: bed, sleeper, phone, lamp, rug
 cyl(2.3,2.3,.02,4.6,.02,.4,0xff8fb8);cyl(1.7,1.7,.02,4.6,.035,.4,0xffc2a1);
 box(3.4,.45,2.5,5.7,.25,-2.1,0x8a4a5e);box(3.2,.25,2.35,5.7,.6,-2.1,0xfff1dc);box(2.2,.2,2.4,5.1,.8,-2.1,0xff7a59);box(.5,.21,2.41,6,.81,-2.1,0xffd166);
-box(.75,.22,1.7,6.85,.84,-2.1,0xffffff);box(.2,1.3,2.6,7.55,.65,-2.1,0x8a4a5e);
-ball(.34,6.8,1.2,-2.4,0xe0a07a);ball(.36,6.88,1.3,-2.45,0x3b2250).scale.set(1,.75,1);
-box(.42,.07,.72,6.75,.99,-1.5,0x14202a,{emissive:0x2fffd8,emissiveIntensity:1.6});
-box(.8,.7,.8,7.3,.35,-4,0xd98a4e);cyl(.06,.1,.5,7.3,.95,-4,0xffd166);cyl(.22,.42,.42,7.3,1.38,-4,0xffcf8a,{emissive:0xff9a40,emissiveIntensity:1.5});
+box(.75,.22,1.7,6.85,.84,-2.1,0xbdb4e6);box(.2,1.3,2.6,7.55,.65,-2.1,0x8a4a5e);
+sleeper({head:[6.8,1.12,-2.4],r:.32,top:.9,legs:5,skin:0xc07a55,hair:0x3b2250,duvet:0xff7a59,sheet:0xffd166});
+box(.36,.07,.62,6.6,.99,-1.38,0x14202a,{emissive:0x2fffd8,emissiveIntensity:.7});
+box(.8,.7,.8,7.3,.35,-4,0xd98a4e);cyl(.06,.1,.5,7.3,.95,-4,0xffd166);cyl(.22,.42,.42,7.3,1.38,-4,0xffcf8a,{emissive:0xff9a40,emissiveIntensity:1.05});
 box(1.5,.1,.8,2.5,.85,-4.4,0xd98a4e);box(.1,.85,.7,1.9,.42,-4.4,0x8a4a5e);box(.1,.85,.7,3.1,.42,-4.4,0x8a4a5e);box(.7,.45,.05,2.5,1.15,-4.6,0x7df9ff,{emissive:0x39c8ff,emissiveIntensity:.8});
 // living room: sofa, table, record player, plants, rug
 cyl(1.6,1.6,.02,-6,.02,-.6,0xffd166);box(3,.55,1.2,-6,.3,-3.6,0xff5f7e);box(3,.95,.4,-6,.75,-4.25,0xff5f7e);for(const x of[-7.6,-4.4])box(.3,.8,1.2,x,.45,-3.6,0xe0486a);
@@ -81,9 +90,9 @@ wall(1,-3,.16,4,2);wall(1,3,.16,4,2);wall(-4,-3.25,.16,3.5,2);wall(-4,3.25,.16,3
 const hinge2=new THREE.Group();hinge2.position.set(1,0,-1);upper.add(hinge2);
 const door2=box(.18,1.9,2,0,.96,1,0xd98a4e,{emissive:0xff1a3c,emissiveIntensity:0},hinge2);
 cyl(1.8,1.8,.02,4.6,.02,.6,0x7fe0d0);
-box(3,.4,2.1,5.9,.22,-2.2,0x4a5e9a);box(2.8,.22,1.95,5.9,.53,-2.2,0xfff1dc);box(1.9,.18,2,5.4,.72,-2.2,0x5ee0c0);box(.65,.2,1.4,6.9,.74,-2.2,0xffffff);box(.2,1.1,2.2,7.5,.55,-2.2,0x4a5e9a);
-ball(.28,6.85,1.04,-2.45,0xe0a07a);ball(.3,6.93,1.13,-2.5,0x5a3020).scale.set(1,.75,1);
-box(.36,.06,.62,6.8,.87,-1.7,0x14202a,{emissive:0x2fffd8,emissiveIntensity:1.6});
+box(3,.4,2.1,5.9,.22,-2.2,0x4a5e9a);box(2.8,.22,1.95,5.9,.53,-2.2,0xfff1dc);box(1.9,.18,2,5.4,.72,-2.2,0x5ee0c0);box(.65,.2,1.4,6.9,.74,-2.2,0xbdb4e6);box(.2,1.1,2.2,7.5,.55,-2.2,0x4a5e9a);
+sleeper({head:[6.82,1,-2.45],r:.28,top:.81,legs:5.3,skin:0xc07a55,hair:0x5a3020,duvet:0x5ee0c0,sheet:0xfff1dc});
+box(.36,.06,.62,6.8,.87,-1.7,0x14202a,{emissive:0x2fffd8,emissiveIntensity:.7});
 for(const[x,z,c]of[[2.4,3.4,0xff5f7e],[3.3,3.9,0xffd166],[3,2.9,0x5ab8ff]])box(.55,.55,.55,x,.28,z,c);
 ball(.38,6.8,.38,3.4,0xc08a5a);ball(.26,6.8,.9,3.4,0xc08a5a);for(const d of[-.2,.2])ball(.1,6.8,1.14,3.4+d,0xc08a5a);
 box(2.4,.1,1,-6,.8,-4,0xd98a4e);for(const x of[-7,-5])box(.1,.8,.9,x,.4,-4,0x8a4a5e);box(1,.65,.06,-6,1.2,-4.3,0x7df9ff,{emissive:0x39c8ff,emissiveIntensity:.8});
@@ -147,7 +156,7 @@ function verdict(){$('where').textContent=floor==='ground'?'Pillow, ground floor
  e.textContent=ok?'Meets target':'Below target';e.style.background=ok?'#3affc3':'#ff4d6d';e.style.color=ok?'#10233a':'#fff'}
 setNum(null);$('go').addEventListener('click',()=>verdict());
 // callouts
-const tags=[{p:V(-1.5,3,0),up:56},{p:V(1,2.6,0),up:92},{p:V(6.8,1.1,-2),up:96},{p:V(6.8,1,-2.2),up:80},{p:V(-1.5,2.3,0),up:44}].map(t=>{t.el=document.body.appendChild(Object.assign(document.createElement('div'),{className:'tag'}));
+const tags=[{p:V(-1.5,3,0),up:56},{p:V(1,2.6,0),up:92},{p:V(6.6,1,-1.4),up:150},{p:V(6.8,.9,-1.7),up:80},{p:V(-1.5,2.3,0),up:44}].map(t=>{t.el=document.body.appendChild(Object.assign(document.createElement('div'),{className:'tag'}));
  const ns='http://www.w3.org/2000/svg';t.line=$('lines').appendChild(document.createElementNS(ns,'line'));t.dot=$('lines').appendChild(document.createElementNS(ns,'circle'));t.dot.setAttribute('r',3.5);return t});
 function callouts(){const text=[['Smoke alarm',running?'3.1 kHz beeping':'3.1 kHz'],[closed?'Door −16 dB':'Door open',closed?'most sound stays out':'sound gets through'],['Pillow '+(running?pillow('ground')+' dBA':''),'phone listening'],
  ['Upstairs pillow '+(running?pillow('upper')+' dBA':''),extra?'own alarm added':'hears only the stairs'],[extra?'Linked alarm':'No alarm up here',extra?'sounds with the one below':'try adding one']];
@@ -186,8 +195,9 @@ function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;
  U2.open.value=U.open.value;U2.src.value.set(extra?-1.5:-2.5,extra?0:3.4);U2.amp.value+=((extra?1:.45)-U2.amp.value)*Math.min(1,dt*4);
  stream.material.opacity+=((floor==='both'&&on?.9:0)-stream.material.opacity)*Math.min(1,dt*6);
  for(let i=0;i<S;i++){const k=(now/2600+i/S)%1,a=i*2.4;sp.set([-3.7+k*3+Math.cos(a)*.35*(1+k),.4+k*5.7,3.9+Math.sin(a)*.35*(1+k)],i*3)}sg.attributes.position.needsUpdate=true;
+ for(const{m,i,at}of zs){const k=calm?i/3+.15:(now/2600+i/3)%1;m.position.set(at[0]+k*.35,at[1]+k*1.1,at[2]+Math.sin(k*5)*.12);m.scale.setScalar(.22+k*.3);m.material.opacity=Math.sin(k*Math.PI)*.85}
  door.material.emissiveIntensity=closed?(running?(on?1.3:.45):.25):0;
- led.material.emissiveIntensity=on?4:.4;alarmLight.intensity=on?30:0;phoneLight.intensity=3+Math.sin(now/400);
+ led.material.emissiveIntensity=on?4:.4;alarmLight.intensity=on?30:0;phoneLight.intensity=1.2+Math.sin(now/400)*.4;
  if(goal){const k=1-Math.exp(-dt*3.2);camera.position.lerp(goal.p,k);orbit.target.lerp(goal.t,k);if(camera.position.distanceTo(goal.p)<.03)goal=null}
  orbit.update();
  const home=camera.position.clone(),s=now/1000;shake*=Math.exp(-dt*9);
