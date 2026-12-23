@@ -13,3 +13,7 @@
 
 Tested by `tests/test_web.py` (serving and links) and by hand in a desktop Chromium with a fake
 microphone. Not yet tried on a real phone.
+- W11 Door test: compares beep level with the door open and closed, with no calibration.
+- W12 Sample: runs the door test on our own recording, filtered to the beep pitch.
+- W13 Calls: tap-to-call emergency numbers.
+- W14 Alert: drafts a text to a chosen contact, optionally with location; the person sends it.

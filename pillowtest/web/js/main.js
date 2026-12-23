@@ -1,11 +1,13 @@
 // Tab switching and start-up.
 import { $, showError } from "./core.js";
 import { refreshCalibrations, setupCalibrate } from "./calibrate.js";
+import { setupDoor } from "./door.js";
+import { setupHelp } from "./help.js";
 import { refreshHouse } from "./house.js";
 import { refreshRooms, setupRooms } from "./rooms.js";
 import { refreshChoices, setupTest } from "./test.js";
 
-const REFRESH = { test: refreshChoices, calibrate: refreshCalibrations,
+const REFRESH = { door: () => {}, help: () => {}, test: refreshChoices, calibrate: refreshCalibrations,
   rooms: refreshRooms, house: refreshHouse };
 
 async function open(tab) {
@@ -22,8 +24,10 @@ async function open(tab) {
   }
 }
 
+setupDoor();
+setupHelp();
 setupTest();
 setupCalibrate();
 setupRooms();
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => open(b.dataset.tab); });
-open("test");
+open("door");

@@ -5,11 +5,18 @@
 Put your phone on the pillow, hold the alarm's test button, and PillowTest compares what reaches
 you with a published sleeping-area target of 75 dBA or more.
 
-![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Three.js](https://img.shields.io/badge/3D-Three.js-black) ![Tests](https://img.shields.io/badge/tests-196_passing-brightgreen)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Three.js](https://img.shields.io/badge/3D-Three.js-black) ![Tests](https://img.shields.io/badge/tests-202_passing-brightgreen)
 
 ![A simulated two-floor house with sound waves spreading from the alarm](docs/img/example-house.png)
 
 <sub>The "Example house" is a simulation with made-up numbers.</sub>
+
+## The Door Test
+
+Record the alarm with your bedroom door open, then closed. PillowTest tells you how much the door
+takes away. It needs no sound meter and no calibration. In our own test, with a laptop playing the
+smoke alarm pattern (not a real alarm), closing the door took **about 23 dB** off the beeps. Press
+**Try our recording** in the app to see it.
 
 ## Why it matters
 
@@ -29,6 +36,8 @@ Published research, about smoke alarms in general. None of it is a test of Pillo
 - Plays the recording roughly as an older ear would hear it.
 - Compares door open with door closed, keeps rooms and homes, and exports a report.
 - Shows your saved rooms in 3D.
+- Has tap-to-call emergency numbers and drafts a text to someone you trust. You press send; it
+  cannot detect a fall or send messages by itself.
 
 | A result | Your rooms in 3D |
 | --- | --- |
@@ -58,6 +67,12 @@ python3 -m venv .venv
 Open http://127.0.0.1:8000 . On Windows use `.venv\Scripts\` instead of `.venv/bin/`. Browsers
 allow the microphone only on localhost or HTTPS. The 3D views load Three.js from jsdelivr.
 More in [docs/USAGE.md](docs/USAGE.md). Tests: `.venv/bin/pytest`.
+
+## Host it
+
+The `Dockerfile` serves the app on `$PORT` (default 8000). Point a container host at this
+repository. Hosted with HTTPS, a phone can record in the browser. There is no login, so treat a
+public copy as a demo and do not keep personal data in it.
 
 ## How well it has been tested
 

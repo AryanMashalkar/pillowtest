@@ -58,5 +58,7 @@ export function resultCard(result, { notice, audio, age, saved } = {}) {
     list("What to do", result.recommendations.map((r) => r.text)),
     list("Keep in mind", result.warnings.map((w) => w.replace(/^[a-z_0-9]+: /, ""))),
     saved && el("p", { className: "hint", textContent: "Saved to the room." }),
-    audio && age ? listen(audio, age) : null);
+    audio && age ? listen(audio, age) : null,
+    result.pattern !== "none" && el("p", { className: "hint",
+      textContent: "Real fire? Get out, then call 112 (or your local emergency number)." }));
 }

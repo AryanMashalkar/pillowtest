@@ -14,15 +14,28 @@
   <h1>PillowTest</h1>
   <p>Is your smoke alarm loud enough where you sleep?</p>
   <nav>
-    <button data-tab="test" class="on">Test</button>
+    <button data-tab="door" class="on">Door test</button>
+    <button data-tab="test">Loudness test</button>
     <button data-tab="calibrate">Calibrate</button>
     <button data-tab="rooms">Rooms</button>
     <button data-tab="house">3D view</button>
+    <button data-tab="help" class="danger">Emergency</button>
     <a href="example/">Example house</a>
   </nav>
 </header>
 <main>
-  <section id="test">
+  <section id="door" hidden>
+    <div class="card">
+      <h2>How much does your bedroom door block?</h2>
+      <p class="hint">No meter or calibration needed. Keep the phone still on the pillow and the sound source unchanged between the two recordings.</p>
+      <button id="door-sample">Try our recording</button>
+    </div>
+    <div class="card"><h2>1. Door open</h2><div id="door-open"></div><p id="door-open-note" role="status"></p></div>
+    <div class="card"><h2>2. Door closed</h2><div id="door-closed"></div><p id="door-closed-note" role="status"></p></div>
+    <div id="door-result" aria-live="polite"></div>
+  </section>
+
+  <section id="test" hidden>
     <div class="card">
       <label>Phone calibration <select id="device"></select></label>
       <label>Save to room <select id="room"></select></label>
@@ -72,6 +85,26 @@
     </div>
     <div id="homes"></div>
     <div class="card"><button id="erase" class="danger">Delete all my data</button></div>
+  </section>
+
+  <section id="help" hidden>
+    <div class="card">
+      <h2>In a real fire: get out first, then call</h2>
+      <div class="calls">
+        <a class="big" href="tel:112">Call 112 (emergency)</a>
+        <a class="call" href="tel:101">Fire 101</a>
+        <a class="call" href="tel:100">Police 100</a>
+        <a class="call" href="tel:108">Ambulance 108</a>
+      </div>
+      <p class="hint">These are India's numbers. 112 also works in the EU. Use 911 in the US and Canada.</p>
+    </div>
+    <div class="card">
+      <h2>Alert someone you trust</h2>
+      <label>Their phone number <input id="kin" type="tel" autocomplete="tel" placeholder="+91..."></label>
+      <label class="inline"><input type="checkbox" id="kin-place"> Add my location to the message</label>
+      <button id="kin-send" class="big">Write alert message</button>
+      <p id="kin-note" class="hint" role="status">This opens your messaging app with the message ready. You press send. PillowTest cannot detect a fall or send anything by itself, so do not rely on it to get help.</p>
+    </div>
   </section>
 
   <section id="house" hidden>

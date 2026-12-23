@@ -27,6 +27,11 @@ summary { cursor: pointer; margin-bottom: 8px; }
   background: linear-gradient(135deg, #ff9f43, #ff4d6d); }
 .big:hover { background: linear-gradient(135deg, #ffae5c, #ff6a84); }
 .danger { border-color: #ff4d6d; }
+.calls { display: flex; flex-wrap: wrap; gap: 8px; }
+.calls a { color: inherit; text-align: center; text-decoration: none; font-weight: 800;
+  border-radius: 30px; }
+.calls .call { flex: 1; padding: 12px; border: 1.5px solid #ff4d6d; }
+.drop { font-size: 76px; font-weight: 800; color: #ffd166; line-height: 1.1; }
 .badge { display: inline-block; border-radius: 20px; padding: 3px 14px; font-weight: 800;
   color: #10233a; background: #b9b4d6; }
 .meets_target .badge, .legend .meets_target, .badge.meets_target { background: #3affc3; }

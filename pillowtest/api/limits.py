@@ -5,7 +5,8 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from pillowtest.api.errors import error_response
 
 MAX_JSON_BYTES = 64 * 1024
-AUDIO_PATHS = ("/api/v1/analyze", "/api/v1/hearing/simulate", "/api/v1/devices/from-recording")
+AUDIO_PATHS = ("/api/v1/analyze", "/api/v1/hearing/simulate", "/api/v1/devices/from-recording",
+               "/api/v1/level")
 
 
 class BodyLimit:

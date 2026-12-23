@@ -129,7 +129,7 @@ function audio(){if(ctx){ctx.resume();return}ctx=new AudioContext();const o=ctx.
  filt=ctx.createBiquadFilter();filt.type='lowpass';gain=ctx.createGain();gain.gain.value=0;o.connect(filt).connect(gain).connect(ctx.destination);o.start()}
 const beeping=t=>{const p=t%4;return p<3&&p%1<.5};
 const age=()=>+$('age').value;
-function volume(on){if(!gain)return;const v=on&&soundOn?.06*Math.pow(10,-((closed?12:0)+loss(age())*.7)/20):0;
+function volume(on){if(!gain)return;const v=on&&soundOn?.06*Math.pow(10,-((79-pillow(shownFloor()))*.8+loss(age())*.7)/20):0;
  gain.gain.setTargetAtTime(v,ctx.currentTime,.01);filt.frequency.setTargetAtTime(closed||age()>60?3300:12000,ctx.currentTime,.05)}
 $('go').onclick=()=>{running=!running;$('go').textContent=running?'Stop alarm':'Test alarm';if(running){audio();t0=performance.now();ringT=0}else{volume(false);verdict();setNum(null)}};
 $('door').onclick=()=>{closed=!closed;hit=false;$('door').textContent=closed?'Open bedroom doors':'Shut bedroom doors';$('door').classList.toggle('on',closed);if(running)verdict()};

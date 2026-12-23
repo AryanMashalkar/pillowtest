@@ -16,6 +16,7 @@ from pillowtest.api.routers import (
     health,
     hearing,
     homes,
+    level,
     measurements,
     privacy,
     reports,
@@ -25,7 +26,7 @@ from pillowtest.core.config import Settings
 from pillowtest.storage.db import connect
 
 ROUTERS = (health, calibration, analyze, homes, rooms, measurements, reports, hearing, demo,
-           privacy)
+           privacy, level)
 WEB = Path(__file__).resolve().parent.parent / "web"
 
 

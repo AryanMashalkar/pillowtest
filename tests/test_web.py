@@ -32,7 +32,7 @@ def test_local_imports_and_links_exist() -> None:
     # Bare specifiers such as "three" come from the import map, so only "./" imports count.
     pattern = re.compile(
         r"""(?:from ["'](?=\./)|src="|href="|new URL\(")([\w./-]+\.(?:js|css))["']""")
-    for path in FILES:
+    for path in (p for p in FILES if p.suffix in {".html", ".js", ".css"}):
         for target in pattern.findall(path.read_text(encoding="utf-8")):
             assert (path.parent / target).is_file(), f"{path.name} refers to missing {target}"
 
