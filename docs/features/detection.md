@@ -1,0 +1,21 @@
+# Detection features
+
+- DET01 3 kHz tracking: finds sounders between 2750 and 3550 Hz.
+- DET02 520 Hz tracking: finds 480 to 560 Hz square-wave sounders by also requiring the third harmonic.
+- DET03 Burst segmentation: on and off times with hysteresis, at about 10 ms resolution.
+- DET04 T3 pattern: the three-pulse smoke alarm pattern is recognized.
+- DET05 T4 pattern: the four-pulse carbon monoxide pattern is recognized.
+- DET06 Continuous tone: an unbroken stable alarm tone is recognized.
+- DET07 Chirp: short isolated low-battery chirps are reported separately from alarms.
+- DET08 Confidence: every detected pattern carries a 0 to 1 score from timing, pitch stability and strength.
+- DET09 Noise rejection: synthetic speech, TV, fan and appliance beeps are screened by pitch and level consistency.
+- DET10 Burst and gap levels: the A-weighted level of the median burst, and of the gaps between bursts, is measured.
+- DET11 Background correction: ambient energy is subtracted from the alarm level when 3 dB or more below it.
+- DET12 No-gap ambient: for continuous tones the ambient level is estimated with the alarm frequencies removed.
+- DET13 Clipping warning: overloaded recordings are flagged.
+- DET14 Short recording warning: under 8 seconds is flagged.
+- DET15 Quiet recording warning: very low recording level is flagged.
+- DET16 DC offset warning: an off-center signal is flagged.
+- DET17 Noise suppression warning: digitally muted stretches are flagged.
+- DET18 Fading warning: an alarm that drops more than 6 dB over the recording is flagged.
+- DET19 Low SNR warning: background within 6 dB of the alarm is flagged.

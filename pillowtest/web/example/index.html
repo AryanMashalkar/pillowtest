@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PillowTest demo</title>
+<meta name="claude:search" content="A colourful, clickable 3D demo of PillowTest. Test a smoke alarm in a night-time house, watch sound waves and a floor heatmap, shut the bedroom door and change the sleeper's age. Numbers are illustrative.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg id="lines"></svg>
+<header><h1>PillowTest</h1><p><a href="../" style="color:inherit;pointer-events:auto">Back to the app</a></p></header>
+<div id="read" class="glass"><div id="where">At the pillow</div><div id="num" aria-live="polite"></div>
+<div class="meter"><div id="bar"></div><div id="target"></div></div>
+<span id="verdict">Press Test alarm</span><div id="heard" class="note"></div>
+<div class="note">Simulated home with made-up numbers, not a measurement. White line = 75 dBA.</div></div>
+<div id="floors" class="glass"><button data-f="both">Both floors</button><button data-f="ground" class="on">Ground</button><button data-f="upper">Upstairs</button></div>
+<div id="rooms" class="glass"><button data-v="home" class="on">Whole home</button><button data-v="bed">Bedroom</button><button data-v="hall">Hallway alarm</button><button data-v="living">Living room</button></div>
+<div id="ctl" class="glass"><button id="go">Test alarm</button><button id="door">Shut bedroom doors</button><button id="up">Add upstairs alarm</button>
+<div class="age"><label for="age">Sleeper age <b id="ageV">20</b></label><input id="age" type="range" min="20" max="80" value="20"><div class="ticks"><i style="left:4%">20</i><i style="left:58%">55</i><i style="left:89%">75</i></div></div><button id="snd">Sound on</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="scene.js"></script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PillowTest</title>
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>PillowTest</h1>
+  <p>Is your smoke alarm loud enough where you sleep?</p>
+  <nav>
+    <button data-tab="test" class="on">Test</button>
+    <button data-tab="calibrate">Calibrate</button>
+    <button data-tab="rooms">Rooms</button>
+    <button data-tab="house">3D view</button>
+    <a href="example/">Example house</a>
+  </nav>
+</header>
+<main>
+  <section id="test">
+    <div class="card">
+      <label>Phone calibration <select id="device"></select></label>
+      <label>Save to room <select id="room"></select></label>
+      <fieldset><legend>Bedroom door</legend>
+        <label class="inline"><input type="radio" name="door" value="false" checked> Open</label>
+        <label class="inline"><input type="radio" name="door" value="true"> Closed</label>
+      </fieldset>
+      <label>Sleeper's age (optional) <input id="age" type="number" min="18" max="100" inputmode="numeric"></label>
+      <details><summary>More options</summary>
+        <label class="inline"><input type="checkbox" id="loss"> Known hearing loss</label>
+        <label class="inline"><input type="checkbox" id="aids"> Removes hearing aids at night</label>
+        <label class="inline"><input type="checkbox" id="shut"> Usually sleeps with the door closed</label>
+        <label>Quiet room reading in dBA <input id="quiet" type="number" min="0" max="130" step="0.1"></label>
+      </details>
+      <p class="hint">Put the phone on the pillow, start recording, then hold the alarm's test button. Warn others first and protect your ears near the alarm.</p>
+      <div id="test-capture"></div>
+    </div>
+    <div id="result" aria-live="polite"></div>
+    <div class="card">
+      <h2>No alarm nearby?</h2>
+      <p class="hint">Try the flow on computer-made sound. It says nothing about your home.</p>
+      <label>Loss between alarm and pillow: <b id="att-value">10</b> dB
+        <input id="att" type="range" min="0" max="40" value="10"></label>
+      <button id="synthetic">Run synthetic example</button>
+    </div>
+  </section>
+
+  <section id="calibrate" hidden>
+    <div class="card">
+      <h2>Calibrate this phone once</h2>
+      <p class="hint">A phone does not know true loudness. Put a second phone running a sound meter app (A-weighted, "dBA") right beside this one, record the alarm test here, and type the loudest steady reading the meter showed during it.</p>
+      <label>Name this phone <input id="cal-name" maxlength="80" value="My phone"></label>
+      <label>Meter reading in dBA <input id="cal-meter" type="number" min="30" max="130" step="0.1"></label>
+      <label>Meter type <select id="cal-class">
+        <option value="phone_app">Phone app</option>
+        <option value="class2">Class 2 sound level meter</option>
+        <option value="class1">Class 1 sound level meter</option></select></label>
+      <div id="cal-capture"></div>
+      <p id="cal-message" role="status"></p>
+    </div>
+    <div class="card"><h2>Saved calibrations</h2><ul id="cal-list"></ul></div>
+  </section>
+
+  <section id="rooms" hidden>
+    <div class="card">
+      <form id="home-form"><label>New home <input id="home-name" required maxlength="80"></label><button>Add home</button></form>
+    </div>
+    <div id="homes"></div>
+    <div class="card"><button id="erase" class="danger">Delete all my data</button></div>
+  </section>
+
+  <section id="house" hidden>
+    <div class="card">
+      <label>Home <select id="house-home"></select></label>
+      <p class="hint">A schematic, not your floor plan. Colours and numbers come from your saved readings.</p>
+      <p id="house-message" role="status"></p>
+      <div id="stage"></div>
+      <p class="legend"><span class="meets_target">Meets target</span><span class="borderline">Borderline</span><span class="below_target">Below target</span><span class="untested">No verdict</span></p>
+    </div>
+  </section>
+</main>
+<footer>PillowTest compares a reading with a published target. It is not a certified meter and never tells you a room is safe. Recordings are analysed and not stored.</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
