@@ -11,7 +11,8 @@ from pillowtest.calibration.core import from_analysis, from_readings, from_refer
 from pillowtest.calibration.errors import InvalidInput
 from pillowtest.core.config import Settings
 from pillowtest.detection.analyze import analyze
-from pillowtest.domain.models import AlarmPattern, Calibration, Signal, Verdict
+from pillowtest.detection.patterns import classify
+from pillowtest.domain.models import AlarmPattern, Burst, Calibration, Signal, Verdict
 from pillowtest.hearing.audibility import audibility_margin_db
 from pillowtest.hearing.profile import SleeperProfile
 from pillowtest.sim.effects import noise_gate
@@ -157,3 +158,13 @@ def test_alarm_heard_while_its_level_changes_is_still_read() -> None:
     detection = analyze(Signal(sig.samples * gain, sig.sample_rate)).detection
     assert detection.pattern == AlarmPattern.T3
     assert len(detection.bursts) >= 8
+
+
+def test_t3_lengthened_by_room_echo_is_still_t3() -> None:
+    """Burst times from a real recording through a door: echo stretched the beeps."""
+    starts = [0.8, 1.8, 2.3, 2.8, 4.8, 5.8, 6.8, 8.8, 9.8, 10.8, 12.8, 13.8, 14.8, 16.8, 17.8,
+              18.8, 20.8, 21.8, 22.8, 24.8, 25.8, 26.8, 28.8]
+    lengths = [.71, .38, .2, .67, .68, .67, .7, .66, .64, .65, .64, .64, .75, .7, .7, .69, .69,
+               .7, .7, .73, .72, .72, .56]
+    bursts = tuple(Burst(a, a + n) for a, n in zip(starts, lengths, strict=True))
+    assert classify(bursts, 29.4)[0] == AlarmPattern.T3

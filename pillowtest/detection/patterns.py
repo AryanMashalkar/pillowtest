@@ -17,7 +17,8 @@ class _Group:
 
 
 _GROUPS = {
-    AlarmPattern.T3: _Group((0.36, 0.72), (0.28, 0.66), (1.1, 1.9), 3),
+    # Nominal 0.5 s on and off; room echo behind a door stretches beeps and shortens gaps.
+    AlarmPattern.T3: _Group((0.36, 0.80), (0.22, 0.66), (1.1, 1.9), 3),
     AlarmPattern.T4: _Group((0.05, 0.19), (0.04, 0.17), (3.8, 6.2), 4),
 }
 _EDGE_S = 0.05
