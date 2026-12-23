@@ -1,17 +1,26 @@
+<div align="center">
+
 # PillowTest
 
 **Your smoke alarm works in the hallway. Is it loud enough on your pillow?**
 
-Put your phone on the pillow, hold the alarm's test button, and PillowTest compares what reaches
-you with a published sleeping-area target of 75 dBA or more.
-
-**[Try it live](https://pillowtest.deployxa.online)** (tap "Try our recording")
+[![Live demo](https://img.shields.io/badge/Live_demo-Try_it_now-ff5d73?style=for-the-badge)](https://pillowtest.deployxa.online)
+[![Video](https://img.shields.io/badge/YouTube-Watch_the_video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/QvZBkkrq3uA)
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Three.js](https://img.shields.io/badge/3D-Three.js-black) ![Tests](https://img.shields.io/badge/tests-202_passing-brightgreen)
 
+[![Watch the PillowTest video](docs/img/video-thumbnail.jpg)](https://youtu.be/QvZBkkrq3uA)
+
+[Door Test](#the-door-test) · [Features](#what-it-does) · [How it works](#how-it-works) · [Run it](#run-it) · [Testing](#how-well-it-has-been-tested) · [Limits](#limits) · [Sources](#data-sources)
+
+</div>
+
+Put your phone on the pillow, hold the alarm's test button, and PillowTest compares what reaches
+you with a published sleeping-area target of 75 dBA or more. Built for GenHacks 2026.
+
 ![A simulated two-floor house with sound waves spreading from the alarm](docs/img/example-house.png)
 
-<sub>The "Example house" is a simulation with made-up numbers.</sub>
+<sub>The "Example house" is a simulation with made-up numbers. On the live demo, tap **Try our recording**.</sub>
 
 ## The Door Test
 
