@@ -5,7 +5,7 @@
 Put your phone on the pillow, hold the alarm's test button, and PillowTest compares what reaches
 you with a published sleeping-area target of 75 dBA or more.
 
-![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Three.js](https://img.shields.io/badge/3D-Three.js-black) ![Tests](https://img.shields.io/badge/tests-194_passing-brightgreen)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Three.js](https://img.shields.io/badge/3D-Three.js-black) ![Tests](https://img.shields.io/badge/tests-195_passing-brightgreen)
 
 ![A simulated two-floor house with sound waves spreading from the alarm](docs/img/example-house.png)
 
@@ -61,9 +61,11 @@ More in [docs/USAGE.md](docs/USAGE.md). Tests: `.venv/bin/pytest`.
 
 ## How well it has been tested
 
-So far **only on computer-made audio**. On 875 held-out synthetic cases the beep pattern was named
-correctly 84.9% of the time, and about 70% for 520 Hz alarms or with speech or TV noise. It has not
-yet been tried with a real smoke alarm or on a real phone.
+Accuracy is measured **only on computer-made audio**. On 875 held-out synthetic cases the beep pattern was named
+correctly 84.9% of the time, and about 70% for 520 Hz alarms or with speech or TV noise.
+
+One phone recording of a laptop playing the test tone exposed a bug (beeps were missed when their
+level changed), since fixed. It has not yet been tried with a real smoke alarm.
 
 ## Limits
 

@@ -146,3 +146,14 @@ def test_real_audio_through_the_api(tmp_path):
         response = client.post("/api/v1/analyze", content=good, headers=other,
                                params={"device_id": device["id"]})
         assert response.status_code == 404
+
+
+def test_alarm_heard_while_its_level_changes_is_still_read() -> None:
+    """A real recording failed: the phone moved, so later beeps got weaker and uneven."""
+    sig = synth_alarm(AlarmPattern.T3, noise_dbfs=-70, seconds=12)
+    t = np.arange(len(sig.samples)) / sig.sample_rate
+    flutter = 10 ** (-6 * (np.sin(2 * np.pi * 4 * t) > 0.3) / 20)
+    gain = np.where(t > 3.5, 10 ** (-12 / 20) * flutter, 1.0)
+    detection = analyze(Signal(sig.samples * gain, sig.sample_rate)).detection
+    assert detection.pattern == AlarmPattern.T3
+    assert len(detection.bursts) >= 8

@@ -5,7 +5,12 @@ from dataclasses import dataclass
 import numpy as np
 
 from pillowtest.detection.patterns import classify
-from pillowtest.detection.segmentation import active_frames, consistent_bursts, to_bursts
+from pillowtest.detection.segmentation import (
+    ENTER_DROP,
+    active_frames,
+    consistent_bursts,
+    to_bursts,
+)
 from pillowtest.detection.spectrogram import Spectrogram
 from pillowtest.detection.tracking import Track, dominant_frequency, track_tone
 from pillowtest.domain.models import AlarmPattern, Detection
@@ -24,7 +29,9 @@ FAMILIES = (
 )
 _FOLLOW_HZ = 70.0  # how far a sounder may warble around its main frequency
 _MIN_CONFIDENCE = 0.15
-_LOUD_PERCENTILES = (90.0, 99.7)  # the second one catches rare, short bursts
+# (loud percentile, dB below it). 99.7 catches rare, short bursts. The wide drop keeps beeps
+# whose level changes, as when the phone moves or echoes cancel part of the tone.
+_THRESHOLDS = ((90.0, ENTER_DROP), (99.7, ENTER_DROP), (90.0, 18.0))
 
 
 def evaluate_family(spec: Spectrogram, family: Family, duration: float) -> Detection | None:
@@ -35,8 +42,9 @@ def evaluate_family(spec: Spectrogram, family: Family, duration: float) -> Detec
     third = None
     if family.needs_third_harmonic:
         third = track_tone(spec, 3 * freq - _FOLLOW_HZ, 3 * freq + _FOLLOW_HZ)
-    found = [_try_threshold(spec, track, third, freq, duration, p) for p in _LOUD_PERCENTILES]
-    return max((d for d in found if d), key=lambda d: d.confidence, default=None)
+    found = [_try_threshold(spec, track, third, freq, duration, t) for t in _THRESHOLDS]
+    # On a tie in confidence, prefer the reading that explains more beeps.
+    return max((d for d in found if d), key=lambda d: (d.confidence, len(d.bursts)), default=None)
 
 
 def _try_threshold(
@@ -45,10 +53,11 @@ def _try_threshold(
     third: Track | None,
     freq: float,
     duration: float,
-    percentile: float,
+    threshold: tuple[float, float],
 ) -> Detection | None:
-    raw = to_bursts(active_frames(track, percentile), spec.hop_s, duration)
-    bursts = consistent_bursts(raw, track, freq, spec.hop_s)
+    percentile, drop = threshold
+    raw = to_bursts(active_frames(track, percentile, drop), spec.hop_s, duration)
+    bursts = consistent_bursts(raw, track, freq, spec.hop_s, drop)
     active = np.zeros(len(track.freq), dtype=bool)
     for burst in bursts:
         active[round(burst.start / spec.hop_s) : round(burst.end / spec.hop_s)] = True

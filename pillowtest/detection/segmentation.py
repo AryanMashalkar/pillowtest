@@ -5,20 +5,21 @@ import numpy as np
 from pillowtest.detection.tracking import Track
 from pillowtest.domain.models import Burst
 
-_ENTER_DROP, _STAY_DROP = 8.0, 11.0  # dB below the loud-frame level
+ENTER_DROP = 8.0  # dB below the loud-frame level
+_STAY_EXTRA = 3.0  # hysteresis below the entry level
 _ENTER_PROMINENCE, _STAY_PROMINENCE = 11.0, 8.0
 _MERGE_GAP_S = 0.035
 _MIN_BURST_S = 0.025
 
 
-def active_frames(track: Track, percentile: float) -> np.ndarray:
+def active_frames(track: Track, percentile: float, drop: float = ENTER_DROP) -> np.ndarray:
     """Hysteresis threshold below the loud level, taken at a percentile of tonal frames."""
     tonal = track.prominence_db >= _ENTER_PROMINENCE
     if not tonal.any():
         return np.zeros(len(tonal), dtype=bool)
     loud = np.percentile(track.power_db[tonal], percentile)
-    enter = tonal & (track.power_db >= loud - _ENTER_DROP)
-    stay = (track.prominence_db >= _STAY_PROMINENCE) & (track.power_db >= loud - _STAY_DROP)
+    enter = tonal & (track.power_db >= loud - drop)
+    stay = (track.prominence_db >= _STAY_PROMINENCE) & (track.power_db >= loud - drop - _STAY_EXTRA)
     edges = np.flatnonzero(np.diff(np.r_[False, stay, False].astype(int)))
     active = np.zeros(len(tonal), dtype=bool)
     for start, end in zip(edges[::2], edges[1::2], strict=True):
@@ -28,7 +29,8 @@ def active_frames(track: Track, percentile: float) -> np.ndarray:
 
 
 def consistent_bursts(
-    bursts: tuple[Burst, ...], track: Track, freq_hz: float, hop_s: float
+    bursts: tuple[Burst, ...], track: Track, freq_hz: float, hop_s: float,
+    drop: float = ENTER_DROP,
 ) -> tuple[Burst, ...]:
     """Drop blips whose pitch or level does not match the main tone (speech, clatter)."""
     if not bursts:
@@ -46,7 +48,8 @@ def consistent_bursts(
         steady = abs(np.median(freqs) - freq_hz) <= 30 and np.subtract(
             *np.percentile(freqs, [80, 20])
         ) <= 45
-        if steady and level >= typical - 6:
+        # A wider entry threshold also tolerates weaker bursts.
+        if steady and level >= typical - max(6.0, drop - 4):
             keep.append(burst)
     return tuple(keep)
 
